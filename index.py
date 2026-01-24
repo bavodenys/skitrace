@@ -2,6 +2,7 @@ from flask import Flask, render_template, request
 from functions import process_gpx_file
 import os
 from vercel_kv import KV
+print("DEBUG KV VARS:", {k: os.environ.get(k) for k in os.environ if "KV" in k})
 
 kv = None
 if "KV_REST_API_URL" in os.environ:
