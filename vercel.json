@@ -6,10 +6,5 @@
             "use": "@vercel/python"
         }
     ],
-    "routes": [
-        {
-            "src": "/(.*)",
-            "dest": "/"
-        }
-    ]
+    "routes": [ { "src": "/.*", "dest": "index.py" } ]
 }
