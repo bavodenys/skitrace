@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>GPX Results</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Activity Overview</h1>
+    <p class="subtitle">Chronological breakdown of ski lifts and slopes</p>
+
+    <div class="card">
+        <h2>Timeline</h2>
+        <ul class="timeline-list">
+        {% for item in results %}
+            <li class="timeline-item">
+                <span class="type {{ item.type }} {% if item.type == 'run' %}difficulty-{{ item.difficulty }}{% endif %}">
+                    {{ item.type | capitalize }}
+                </span>
+                <span class="name">{{ item.name }}</span>
+                <span class="time">{{ item.duration }}</span>
+            </li>
+        {% endfor %}
+        </ul>
+    </div>
+
+    <div class="card stats-card">
+        <h2>Site Stats</h2>
+        <p class="stat-number">{{ total_overviews }}</p>
+        <p class="stat-label">Overviews Generated</p>
+    </div>
+
+    <a href="/" class="btn-primary">Analyze another GPX file</a>
+</div>
+
+</body>
+</html>

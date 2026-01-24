@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>GPX Ski Analyzer</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <script src="https://kit.fontawesome.com/4a2da4542a.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<div class="container">
+    <h1>GPX Ski Analyzer</h1>
+    <p class="subtitle">Upload your GPX file to receive a chronological breakdown of the ski lifts and slopes in your activity</p>
+
+    <div class="card">
+        <h2>Upload GPX File</h2>
+
+        <form action="/upload" method="post" enctype="multipart/form-data" class="upload-form">
+            <label for="gpxFile" class="custom-file-upload">
+                Select GPX File
+            </label>
+            <input type="file" id="gpxFile" name="gpx_file" accept=".gpx,application/gpx+xml" required>
+            <span id="file-name" class="file-name">No file selected</span>
+            <button type="submit" class="btn-primary">Upload</button>
+        </form>
+
+    </div>
+
+    <div class="divider">or</div>
+
+    <div class="card">
+        <h2>Connect with Strava</h2>
+        <p>Import an activity directly from your Strava account</p>
+        <a href="/strava/auth" class="btn-strava"><i class="fab fa-strava"></i>   Connect with Strava</a>
+    </div>
+</div>
+
+</body>
+<script>
+document.getElementById("gpxFile").addEventListener("change", function() {
+    const fileName = this.files.length ? this.files[0].name : "No file selected";
+    document.getElementById("file-name").textContent = fileName;
+});
+</script>
+
+</html>
