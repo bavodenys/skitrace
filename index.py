@@ -27,6 +27,7 @@ def upload():
     if kv:
         kv.incr("overview_count")
         total_overviews = kv.get("overview_count")
+        print("Crazy debug point")
     else:
         total_overviews = 0  # fallback for local development
 
