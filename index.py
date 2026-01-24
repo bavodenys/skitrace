@@ -25,13 +25,13 @@ def upload():
 
     results = process_gpx_file(file)
     if kv:
-        kv.incr("overview_count")
-        total_overviews = kv.get("overview_count")
-        print("Crazy debug point")
+        count = kv.get("overview_count")
+        count = count + 1
+        kv.set("overview_count", count)
     else:
-        total_overviews = 0  # fallback for local development
+        count = 0  # fallback for local development
 
-    return render_template('overview.html', results=results, total_overviews=total_overviews)
+    return render_template('overview.html', results=results, total_overviews=count)
 
 if __name__ == '__main__':
     app.run(debug=False)
