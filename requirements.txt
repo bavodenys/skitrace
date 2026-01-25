@@ -23,5 +23,4 @@ requests==2.31.0
 shapely==2.0.6
 typing_extensions==4.15.0
 urllib3==2.2.2
-vercel-kv==0.1.5
 Werkzeug==3.1.5
