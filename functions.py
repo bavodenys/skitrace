@@ -397,3 +397,25 @@ def process_streams(streams):
         })
 
     return points
+
+def streams_to_gpx(points):
+    from xml.etree.ElementTree import Element, SubElement, tostring
+
+    gpx = Element("gpx", version="1.1", creator="SkiTrace")
+    trk = SubElement(gpx, "trk")
+    trkseg = SubElement(trk, "trkseg")
+
+    for p in points:
+        trkpt = SubElement(trkseg, "trkpt", lat=str(p["lat"]), lon=str(p["lon"]))
+
+        if p["ele"] is not None:
+            ele = SubElement(trkpt, "ele")
+            ele.text = str(p["ele"])
+
+        if p["time"] is not None:
+            # Convert seconds since start → ISO timestamp
+            # You can adjust this if you want real timestamps
+            time_el = SubElement(trkpt, "time")
+            time_el.text = f"1970-01-01T00:00:{int(p['time']):02d}Z"
+
+    return tostring(gpx, encoding="utf-8", method="xml")
