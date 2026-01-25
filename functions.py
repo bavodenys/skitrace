@@ -354,3 +354,46 @@ def get_ski_activities(access_token):
         x = x + 1
 
     return activities
+
+def process_streams(streams):
+    """
+    Convert Strava streams (latlng, altitude, time) into a list of track points
+    similar to what a GPX parser would produce.
+
+    Output format:
+    [
+        {"lat": 47.123, "lon": 12.456, "ele": 1234.5, "time": 1700000000},
+        ...
+    ]
+    """
+
+    latlng_stream = streams.get("latlng", {}).get("data", [])
+    altitude_stream = streams.get("altitude", {}).get("data", [])
+    time_stream = streams.get("time", {}).get("data", [])
+
+    # Basic validation
+    if not latlng_stream:
+        raise ValueError("No GPS points found in Strava streams")
+
+    # Strava time stream is seconds since start → convert to absolute timestamps
+    # If no time stream exists, we just use None
+    if time_stream:
+        # Start time = first timestamp in seconds since epoch
+        # But Strava does NOT give absolute timestamps in streams
+        # → we keep relative seconds and let your analysis handle it
+        pass
+
+    points = []
+
+    for i, (lat, lon) in enumerate(latlng_stream):
+        ele = altitude_stream[i] if i < len(altitude_stream) else None
+        t = time_stream[i] if i < len(time_stream) else None
+
+        points.append({
+            "lat": lat,
+            "lon": lon,
+            "ele": ele,
+            "time": t
+        })
+
+    return points

@@ -1,6 +1,6 @@
 from flask import Flask, render_template, request, redirect, session
 from urllib.parse import urlencode
-from functions import process_gpx_file, get_ski_activities
+from functions import process_gpx_file, get_ski_activities, process_streams
 import requests
 import os
 app = Flask(__name__)
@@ -69,21 +69,27 @@ def activity_detail():
 
     access_token = session.get("access_token")
     if not access_token:
-        return redirect("/")   # user must authenticate first
+        return redirect("/")
 
-    # Download GPX from Strava
-    gpx_url = f"https://www.strava.com/api/v3/activities/{activity_id}/export_gpx"
+    # Fetch streams instead of GPX
+    streams_url = f"https://www.strava.com/api/v3/activities/{activity_id}/streams"
+    params = {
+        "keys": "latlng,altitude,time",
+        "key_by_type": "true"
+    }
     headers = {"Authorization": f"Bearer {access_token}"}
-    gpx_response = requests.get(gpx_url, headers=headers)
+    response = requests.get(streams_url, headers=headers, params=params)
 
-    if gpx_response.status_code != 200:
-        return f"Failed to download GPX: {gpx_response.text}", 500
+    if response.status_code != 200:
+        return f"Failed to fetch streams: {response.text}", 500
 
-    # Process GPX using your existing function
-    results = process_gpx_file(gpx_response.text)
+    streams = response.json()
 
-    # Render your analysis page
+    # Convert streams to your internal format
+    points = process_streams(streams)
+    results = process_gpx_file(points)
     return render_template("overview.html", results=results)
+
 
 
 
