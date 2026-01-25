@@ -385,26 +385,33 @@ def process_streams(streams):
     return points
 
 
-from datetime import datetime, timedelta
-from xml.etree.ElementTree import Element, SubElement, tostring
-
 def streams_to_gpx(points, start_time_str):
+    # Convert Strava ISO timestamp to datetime
     start_dt = datetime.fromisoformat(start_time_str.replace("Z", "+00:00"))
 
-    gpx = Element("gpx", version="1.1", creator="SkiTrace")
+    # GPX root with namespace
+    gpx = Element("gpx", {
+        "version": "1.1",
+        "creator": "SkiTrace",
+        "xmlns": "http://www.topografix.com/GPX/1/1"
+    })
+
     trk = SubElement(gpx, "trk")
     trkseg = SubElement(trk, "trkseg")
 
     for p in points:
         trkpt = SubElement(trkseg, "trkpt", lat=str(p["lat"]), lon=str(p["lon"]))
 
+        # Elevation
         if p["ele"] is not None:
             ele = SubElement(trkpt, "ele")
             ele.text = str(p["ele"])
 
-        # p["time"] is always an integer now
-        timestamp = start_dt + timedelta(seconds=p["time"])
+        # Time (always present)
+        t = p["time"]
+        timestamp = start_dt + timedelta(seconds=t)
         time_el = SubElement(trkpt, "time")
-        time_el.text = timestamp.isoformat() + "Z"
+        time_el.text = timestamp.strftime("%Y-%m-%dT%H:%M:%SZ")
 
     return tostring(gpx, encoding="utf-8", method="xml")
+
