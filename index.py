@@ -10,7 +10,7 @@ api_url = "https://www.strava.com/api/v3/"
 auth_url = "https://www.strava.com/oauth/authorize?"
 MY_STRAVA_CLIENT_ID = os.environ.get('STRAVA_CLIENT_ID', None)
 MY_STRAVA_CLIENT_SECRET = os.environ.get('STRAVA_CLIENT_SECRET', None)
-STRAVA_REDIRECT_URI = 'https://skitrace-pied.vercel.app/strava/'
+STRAVA_REDIRECT_URI = 'https://skitrace-pied.vercel.app/'
 
 @app.route('/')
 def home():
