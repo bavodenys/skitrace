@@ -71,11 +71,16 @@ def activity_detail():
     if not access_token:
         return redirect("/")
 
-    # Fetch streams
-    streams_url = f"https://www.strava.com/api/v3/activities/{activity_id}/streams"
-    params = {"keys": "latlng,altitude,time", "key_by_type": "true"}
     headers = {"Authorization": f"Bearer {access_token}"}
 
+    # 1. Fetch activity details (for start time)
+    activity_url = f"https://www.strava.com/api/v3/activities/{activity_id}"
+    activity_data = requests.get(activity_url, headers=headers).json()
+    start_time_str = activity_data["start_date"]
+
+    # 2. Fetch streams
+    streams_url = f"https://www.strava.com/api/v3/activities/{activity_id}/streams"
+    params = {"keys": "latlng,altitude,time", "key_by_type": "true"}
     response = requests.get(streams_url, headers=headers, params=params)
 
     if response.status_code != 200:
@@ -83,16 +88,17 @@ def activity_detail():
 
     streams = response.json()
 
-    # Convert streams → points
+    # 3. Convert streams → points
     points = process_streams(streams)
 
-    # Convert points → GPX XML
-    gpx_xml = streams_to_gpx(points)
+    # 4. Convert points → GPX XML with real timestamps
+    gpx_xml = streams_to_gpx(points, start_time_str)
 
-    # Now your existing GPX parser works!
+    # 5. Now your GPX parser works!
     results = process_gpx_file(gpx_xml)
 
     return render_template("overview.html", results=results)
+
 
 
 

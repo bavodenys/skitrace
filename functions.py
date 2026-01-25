@@ -3,9 +3,10 @@ import requests
 from shapely.geometry import LineString, Point
 from shapely.ops import transform
 import pyproj
-from datetime import timedelta
+from datetime import timedelta, datetime
 import math
 import time
+from xml.etree.ElementTree import Element, SubElement, tostring
 
 # -----------------------------
 # Calibrations
@@ -398,8 +399,12 @@ def process_streams(streams):
 
     return points
 
-def streams_to_gpx(points):
-    from xml.etree.ElementTree import Element, SubElement, tostring
+from datetime import datetime, timedelta
+from xml.etree.ElementTree import Element, SubElement, tostring
+
+def streams_to_gpx(points, start_time_str):
+    # Convert Strava ISO timestamp to datetime
+    start_dt = datetime.fromisoformat(start_time_str.replace("Z", "+00:00"))
 
     gpx = Element("gpx", version="1.1", creator="SkiTrace")
     trk = SubElement(gpx, "trk")
@@ -413,9 +418,9 @@ def streams_to_gpx(points):
             ele.text = str(p["ele"])
 
         if p["time"] is not None:
-            # Convert seconds since start → ISO timestamp
-            # You can adjust this if you want real timestamps
+            # Convert seconds since start → real timestamp
+            timestamp = start_dt + timedelta(seconds=p["time"])
             time_el = SubElement(trkpt, "time")
-            time_el.text = f"1970-01-01T00:00:{int(p['time']):02d}Z"
+            time_el.text = timestamp.isoformat() + "Z"
 
     return tostring(gpx, encoding="utf-8", method="xml")
