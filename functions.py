@@ -357,38 +357,23 @@ def get_ski_activities(access_token):
     return activities
 
 def process_streams(streams):
-    """
-    Convert Strava streams (latlng, altitude, time) into a list of track points
-    similar to what a GPX parser would produce.
+    latlng = streams.get("latlng", {}).get("data", [])
+    altitude = streams.get("altitude", {}).get("data", [])
+    time = streams.get("time", {}).get("data", [])
 
-    Output format:
-    [
-        {"lat": 47.123, "lon": 12.456, "ele": 1234.5, "time": 1700000000},
-        ...
-    ]
-    """
-
-    latlng_stream = streams.get("latlng", {}).get("data", [])
-    altitude_stream = streams.get("altitude", {}).get("data", [])
-    time_stream = streams.get("time", {}).get("data", [])
-
-    # Basic validation
-    if not latlng_stream:
+    if not latlng:
         raise ValueError("No GPS points found in Strava streams")
-
-    # Strava time stream is seconds since start → convert to absolute timestamps
-    # If no time stream exists, we just use None
-    if time_stream:
-        # Start time = first timestamp in seconds since epoch
-        # But Strava does NOT give absolute timestamps in streams
-        # → we keep relative seconds and let your analysis handle it
-        pass
 
     points = []
 
-    for i, (lat, lon) in enumerate(latlng_stream):
-        ele = altitude_stream[i] if i < len(altitude_stream) else None
-        t = time_stream[i] if i < len(time_stream) else None
+    for i, (lat, lon) in enumerate(latlng):
+        ele = altitude[i] if i < len(altitude) else None
+
+        # If Strava has no time stream → generate synthetic time
+        if time:
+            t = time[i] if i < len(time) else time[-1]
+        else:
+            t = i  # 1 second per point fallback
 
         points.append({
             "lat": lat,
@@ -399,11 +384,11 @@ def process_streams(streams):
 
     return points
 
+
 from datetime import datetime, timedelta
 from xml.etree.ElementTree import Element, SubElement, tostring
 
 def streams_to_gpx(points, start_time_str):
-    # Convert Strava ISO timestamp to datetime
     start_dt = datetime.fromisoformat(start_time_str.replace("Z", "+00:00"))
 
     gpx = Element("gpx", version="1.1", creator="SkiTrace")
@@ -417,10 +402,9 @@ def streams_to_gpx(points, start_time_str):
             ele = SubElement(trkpt, "ele")
             ele.text = str(p["ele"])
 
-        if p["time"] is not None:
-            # Convert seconds since start → real timestamp
-            timestamp = start_dt + timedelta(seconds=p["time"])
-            time_el = SubElement(trkpt, "time")
-            time_el.text = timestamp.isoformat() + "Z"
+        # p["time"] is always an integer now
+        timestamp = start_dt + timedelta(seconds=p["time"])
+        time_el = SubElement(trkpt, "time")
+        time_el.text = timestamp.isoformat() + "Z"
 
     return tostring(gpx, encoding="utf-8", method="xml")
