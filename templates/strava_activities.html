@@ -6,8 +6,38 @@
     <title>Basic HTML Page</title>
 </head>
 <body>
-    <h1>Hello, world!</h1>
-    <p>This is a basic HTML file.</p>
-    <p>{{activities}}</p>
+    <h1>Strava Activities</h1>
+<div class="card">
+    <h2>Activities</h2>
+    <ul class="timeline-list">
+
+    {% for act in activities %}
+        <li class="timeline-item">
+
+            <!-- Activity type badge -->
+            <span class="type {{ act.sport_type | lower }}">
+                {{ act.sport_type }}
+            </span>
+
+            <!-- Activity name -->
+            <span class="name">
+                {{ act.name }}
+            </span>
+
+            <!-- Distance + elevation -->
+            <span class="time">
+                {{ (act.distance / 1000) | round(1) }} km
+                • {{ act.total_elevation_gain | round(0) }} m ↑
+            </span>
+
+            <!-- Select button -->
+            <a class="select-btn" href="/activity?id={{ act.id }}">
+                Select
+            </a>
+
+        </li>
+    {% endfor %}
+    </ul>
+</div>
 </body>
 </html>

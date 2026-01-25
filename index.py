@@ -1,9 +1,11 @@
-from flask import Flask, render_template, request, redirect
+from flask import Flask, render_template, request, redirect, session
 from urllib.parse import urlencode
 from functions import process_gpx_file, get_ski_activities
 import requests
 import os
 app = Flask(__name__)
+
+app.secret_key = os.environ.get("FLASK_SECRET_KEY", "dev-secret")
 
 #Defines
 api_url = "https://www.strava.com/api/v3/"
@@ -25,6 +27,7 @@ def home():
         }
         # Request for a more permanent access token
         access_token = requests.post("https://www.strava.com/oauth/token", data=payload).json()['access_token']
+        session["access_token"] = access_token
         activities = get_ski_activities(access_token)
         return render_template('strava_activities.html', activities=activities)
     else:
@@ -56,6 +59,33 @@ def strava_authentication():
    # Make authentication url and redirect to Strava authentication page
    url = auth_url + urlencode(param)
    return redirect(url)
+
+
+@app.route("/activity")
+def activity_detail():
+    activity_id = request.args.get("id")
+    if not activity_id:
+        return "Missing activity ID", 400
+
+    access_token = session.get("access_token")
+    if not access_token:
+        return redirect("/")   # user must authenticate first
+
+    # Download GPX from Strava
+    gpx_url = f"https://www.strava.com/api/v3/activities/{activity_id}/export_gpx"
+    headers = {"Authorization": f"Bearer {access_token}"}
+    gpx_response = requests.get(gpx_url, headers=headers)
+
+    if gpx_response.status_code != 200:
+        return f"Failed to download GPX: {gpx_response.text}", 500
+
+    # Process GPX using your existing function
+    results = process_gpx_file(gpx_response.text)
+
+    # Render your analysis page
+    return render_template("overview.html", results=results)
+
+
 
 if __name__ == '__main__':
     app.run(debug=False)

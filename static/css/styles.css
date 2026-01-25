@@ -193,3 +193,60 @@ h2 {
 .timeline-item .type.run.difficulty-advanced {
     background: #000000;
 }
+
+.card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+.timeline-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.timeline-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: .6rem 0;
+    border-bottom: 1px solid #eee;
+}
+
+.timeline-item:last-child {
+    border-bottom: none;
+}
+
+.type {
+    padding: .2rem .6rem;
+    border-radius: 4px;
+    font-size: .8rem;
+    font-weight: 600;
+    color: white;
+}
+
+/* Example sport-type colors */
+.type.alpineski { background: #ff7b00; }
+.type.run       { background: #0077ff; }
+.type.ride      { background: #00b36b; }
+
+.name {
+    flex: 1;
+    font-weight: 500;
+}
+
+.time {
+    color: #666;
+    font-size: .9rem;
+}
+
+.select-btn {
+    background: #ff5a2a;
+    color: white;
+    padding: .3rem .8rem;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: .85rem;
+}
