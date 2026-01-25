@@ -1,6 +1,6 @@
 from flask import Flask, render_template, request, redirect
 from urllib.parse import urlencode
-from functions import process_gpx_file
+from functions import process_gpx_file, get_ski_activities
 import requests
 import os
 app = Flask(__name__)
@@ -25,7 +25,8 @@ def home():
         }
         # Request for a more permanent access token
         access_token = requests.post("https://www.strava.com/oauth/token", data=payload).json()['access_token']
-        return render_template('strava_activities.html')
+        activities = get_ski_activities(access_token)
+        return render_template('strava_activities.html', activities=activities)
     else:
         return render_template('home.html')
 

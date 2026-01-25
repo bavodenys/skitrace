@@ -322,3 +322,35 @@ def process_gpx_file(gpx_file):
     results = finalize_segments(segments)
 
     return results
+
+def get_ski_activities(access_token):
+    api_url = "https://www.strava.com/api/v3/"
+    time_limit = 7
+    ski_types = {
+        "AlpineSki",
+        "BackcountrySki",
+        "NordicSki",
+        "Snowboard"
+    }
+    # Gather the user activities
+    activities = []
+    x = 1
+    start_time = time.time()
+
+    while True:
+        # Fetch activities and add to activities
+        header = {'Authorization': 'Bearer ' + access_token}
+        param = {'perPage': 25, 'page': x}
+        activities_temp = requests.get(api_url + "athlete/activities", headers=header, params=param).json()
+        for activity in activities_temp:
+            if activity.get("sport_type") in ski_types:
+                activities.append(activity)
+        # If number of added activities < 10O -> last page was fetched
+        elapsed_time = time.time() - start_time
+        if len(activities_temp) < 25 or elapsed_time > time_limit:
+            break
+        if len(activities) >= 10:
+            break
+        x = x + 1
+
+    return activities
