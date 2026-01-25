@@ -1,6 +1,6 @@
 from flask import Flask, render_template, request, redirect, session
 from urllib.parse import urlencode
-from functions import process_gpx_file, get_ski_activities, process_streams
+from functions import process_gpx_file, get_ski_activities, process_streams, streams_to_gpx
 import requests
 import os
 app = Flask(__name__)
