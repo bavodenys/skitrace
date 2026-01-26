@@ -1,4 +1,3 @@
-/* --- GLOBAL --- */
 body {
     margin: 0;
     padding: 0;
@@ -21,11 +20,11 @@ h1 {
 .subtitle {
     color: #666;
     margin-bottom: 30px;
-    font-size: 0.85rem;
-    line-height: 1.3;
+    font-size: 0.85rem;   /* smaller text */
+    line-height: 1.3;     /* tighter spacing */
 }
 
-/* --- CARD --- */
+
 .card {
     background: white;
     padding: 25px;
@@ -34,9 +33,16 @@ h1 {
     margin-bottom: 30px;
 }
 
-/* --- BUTTONS --- */
-.btn-primary,
-.custom-file-upload {
+h2 {
+    margin-top: 0;
+}
+
+.file-label input[type="file"] {
+    margin: 15px 0;
+    font-size: 1rem;
+}
+
+.btn-primary {
     background: #0078ff;
     color: white;
     border: none;
@@ -47,9 +53,14 @@ h1 {
     transition: background 0.2s ease;
 }
 
-.btn-primary:hover,
-.custom-file-upload:hover {
+.btn-primary:hover {
     background: #005fcc;
+}
+
+.divider {
+    margin: 20px 0;
+    font-weight: bold;
+    color: #888;
 }
 
 .btn-strava {
@@ -67,11 +78,30 @@ h1 {
     background: #d84302;
 }
 
-/* --- FILE UPLOAD --- */
+
+/* Hide the ugly native input */
 .upload-form input[type="file"] {
     display: none;
 }
 
+/* Custom button */
+.custom-file-upload {
+    display: inline-block;
+    padding: 12px 20px;
+    background: #0078ff;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    margin-bottom: 10px;
+    transition: background 0.2s ease;
+}
+
+.custom-file-upload:hover {
+    background: #005fcc;
+}
+
+/* Filename text */
 .file-name {
     display: block;
     margin-bottom: 20px;
@@ -80,7 +110,101 @@ h1 {
     font-style: italic;
 }
 
-/* --- TIMELINE --- */
+/* Timeline list */
+.timeline-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.timeline-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+    align-items: center;
+}
+
+.timeline-item:last-child {
+    border-bottom: none;
+}
+
+.timeline-item .type {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    color: white;
+    margin-right: 10px;
+}
+
+.timeline-item .name {
+    flex-grow: 1;
+    text-align: left;
+    margin-left: 10px;
+}
+
+.timeline-item .time {
+    font-size: 0.85rem;
+    color: #666;
+}
+
+/* Lists for lifts/slopes */
+.result-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.result-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.result-list li:last-child {
+    border-bottom: none;
+}
+
+.small {
+    font-size: 0.85rem;
+    color: #666;
+}
+
+/* Difficulty circle for slopes */
+.difficulty-circle {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 10px;
+}
+
+.timeline-item .type.lift {
+    background: #6c757d;
+}
+
+.timeline-item .type.run.difficulty-novice {
+    background: #28a745;
+}
+
+.timeline-item .type.run.difficulty-easy {
+    background: #007bff;
+}
+
+.timeline-item .type.run.difficulty-intermediate {
+    background: #d9534f;
+}
+
+.timeline-item .type.run.difficulty-advanced {
+    background: #000000;
+}
+
+.card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
 .timeline-list {
     list-style: none;
     padding: 0;
@@ -107,6 +231,11 @@ h1 {
     color: white;
 }
 
+/* Example sport-type colors */
+.type.alpineski { background: #ff7b00; }
+.type.run       { background: #0077ff; }
+.type.ride      { background: #00b36b; }
+
 .name {
     flex: 1;
     font-weight: 500;
@@ -117,15 +246,16 @@ h1 {
     font-size: .9rem;
 }
 
-/* --- SKI COLORS (corrected) --- */
-.timeline-item .type.lift { background: #6c757d; }
+.select-btn {
+    background: #ff5a2a;
+    color: white;
+    padding: .3rem .8rem;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: .85rem;
+}
 
-.timeline-item .type.run.difficulty-easy         { background: #28a745; } /* green */
-.timeline-item .type.run.difficulty-intermediate { background: #007bff; } /* blue */
-.timeline-item .type.run.difficulty-advanced     { background: #d9534f; } /* red */
-.timeline-item .type.run.difficulty-expert       { background: #000000; } /* black */
-
-/* --- SHARE CARD (desktop/tablet) --- */
+/* --- SOCIAL SHARE CARD (desktop/tablet) --- */
 .share-card {
     width: 100%;
     max-width: 600px;
@@ -133,4 +263,105 @@ h1 {
     padding: 40px 30px;
     border-radius: 24px;
     background: linear-gradient(180deg, #dff1ff 0%, #ffffff 70%);
-    box-shadow
+    box-shadow: 0 15px 35px rgba(0,0,0,0.18);
+    text-align: center;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+}
+
+.share-header {
+    margin-bottom: 25px;
+}
+
+.share-header h1 {
+    margin: 0;
+    font-size: 2.4rem;
+    font-weight: 800;
+    color: #1a1a1a;
+}
+
+.share-header p {
+    margin: 8px 0 0 0;
+    font-size: 1.2rem;
+    color: #555;
+}
+
+.share-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.stat {
+    padding: 22px;
+    border-radius: 18px;
+    background: rgba(255,255,255,0.65);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.5);
+}
+
+.stat .label {
+    font-size: 1rem;
+    color: #444;
+}
+
+.stat .value {
+    margin-top: 8px;
+    font-size: 2rem;
+    font-weight: 800;
+    color: #222;
+}
+
+/* piste colors */
+.stat.green { background: #28a745; color: #fff; }
+.stat.blue { background: #007bff; color: #fff; }
+.stat.red { background: #d9534f; color: #fff; }
+.stat.black { background: #000; color: #fff; }
+
+.stat.black .value {
+    font-size: 2.2rem;
+    font-weight: 900;
+    -webkit-text-stroke: 1px rgba(255,255,255,0.35);
+}
+
+/* --- MOBILE BOOST MODE (smartphones) --- */
+@media (max-width: 600px) {
+
+    .share-card {
+        max-width: 95vw;          /* bijna fullscreen */
+        padding: 55px 35px;       /* meer ruimte */
+        border-radius: 28px;
+        transform: scale(1.18);   /* kaart wordt groter */
+        transform-origin: top center;
+    }
+
+    .share-header h1 {
+        font-size: 2.8rem;
+    }
+
+    .share-header p {
+        font-size: 1.4rem;
+    }
+
+    .share-stats {
+        gap: 24px;
+    }
+
+    .stat {
+        padding: 30px;
+        border-radius: 22px;
+    }
+
+    .stat .label {
+        font-size: 1.2rem;
+    }
+
+    .stat .value {
+        font-size: 2.6rem;
+    }
+
+    .stat.black .value {
+        font-size: 2.8rem;
+        -webkit-text-stroke: 1px rgba(255,255,255,0.45);
+    }
+}
