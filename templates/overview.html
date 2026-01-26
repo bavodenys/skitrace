@@ -10,7 +10,43 @@
 <div class="container">
 
     <h1>Activity Overview</h1>
-    <p class="subtitle">Chronological breakdown of ski lifts and slopes</p>
+    <p class="subtitle">Summary of your ski day</p>
+
+   <div class="share-card">
+        <div class="share-header">
+            <h2>Ski Day Summary</h2>
+            <p>{{ summary.date }}</p>
+        </div>
+
+        <div class="share-stats">
+            <div class="stat">
+                <span class="label">Duration</span>
+                <span class="value">{{ summary.duration }}</span>
+            </div>
+            <div class="stat">
+                <span class="label">Lifts</span>
+                <span class="value">{{ summary.lifts }}</span>
+            </div>
+
+            <div class="stat green">
+                <span class="label">Green</span>
+                <span class="value">{{ summary.green }}</span>
+            </div>
+            <div class="stat blue">
+                <span class="label">Blue</span>
+                <span class="value">{{ summary.blue }}</span>
+            </div>
+
+            <div class="stat red">
+                <span class="label">Red</span>
+                <span class="value">{{ summary.red }}</span>
+            </div>
+            <div class="stat black">
+                <span class="label">Black</span>
+                <span class="value">{{ summary.black }}</span>
+            </div>
+        </div>
+    </div>
 
     <div class="card">
         <h2>Timeline</h2>
@@ -26,6 +62,7 @@
         {% endfor %}
         </ul>
     </div>
+
     <a href="/" class="btn-primary">Analyze another GPX file</a>
 </div>
 

@@ -31,6 +31,14 @@ OVERPASS_URLS = [ "https://overpass-api.de/api/interpreter",
 
 def load_gpx_points(gpx_file):
     gpx = gpxpy.parse(gpx_file)
+
+    # Extract date
+    date = get_activity_date(gpx)
+
+    # Extract duration
+    duration_td = get_activity_duration(gpx)
+    duration = format_duration(duration_td) if duration_td else None
+
     points = []
     for track in gpx.tracks:
         for segment in track.segments:
@@ -41,7 +49,8 @@ def load_gpx_points(gpx_file):
                     "ele": p.elevation,
                     "time": p.time
                 })
-    return points
+
+    return points, date, duration
 
 def compute_bbox(points, margin=0.01):
     lats = [p["lat"] for p in points]
@@ -61,7 +70,7 @@ def fetch_osm_features(bbox, retries=3):
       way["aerialway"]({bbox[0]},{bbox[1]},{bbox[2]},{bbox[3]});
       way["piste:type"]({bbox[0]},{bbox[1]},{bbox[2]},{bbox[3]});
     );
-    out geom;
+    out tags geom;
     """
 
     for url in OVERPASS_URLS:
@@ -84,7 +93,6 @@ def fetch_osm_features(bbox, retries=3):
         print(f"Server faalde: {url}, probeer volgende mirror…")
 
     raise RuntimeError("Alle Overpass-servers faalden")
-
 
 def parse_osm_features(osm_data):
     features = []
@@ -308,7 +316,7 @@ def merge_segments(results):
 
 
 def process_gpx_file(gpx_file):
-    points = load_gpx_points(gpx_file)
+    points, date, duration = load_gpx_points(gpx_file)
     bbox = compute_bbox(points)
 
     osm_data = fetch_osm_features(bbox)
@@ -322,7 +330,12 @@ def process_gpx_file(gpx_file):
     resolve_run_names(segments, features)
     results = finalize_segments(segments)
 
-    return results
+    summary = determine_summary_data(results)
+
+    summary["date"] = date.strftime("%Y-%m-%d")
+    summary["duration"] = duration
+
+    return results, summary
 
 def get_ski_activities(access_token):
     api_url = "https://www.strava.com/api/v3/"
@@ -384,7 +397,6 @@ def process_streams(streams):
 
     return points
 
-
 def streams_to_gpx(points, start_time_str):
     # Convert Strava ISO timestamp to datetime
     start_dt = datetime.fromisoformat(start_time_str.replace("Z", "+00:00"))
@@ -415,3 +427,62 @@ def streams_to_gpx(points, start_time_str):
 
     return tostring(gpx, encoding="utf-8", method="xml")
 
+def determine_summary_data(results):
+
+    summary = {
+        "date": "",
+        "duration": "",
+        "lifts": 0,
+        "green": 0,
+        "blue": 0,
+        "red": 0,
+        "black": 0
+    }
+
+    for result in results:
+        if result['type'] == 'lift':
+            summary['lifts'] = summary['lifts'] + 1
+        elif result['type'] == 'run':
+            if result['difficulty'] == 'novice':
+                summary['green'] = summary['green'] + 1
+            elif result['difficulty'] == 'easy':
+                summary['blue'] = summary['blue'] + 1
+            elif result['difficulty'] == 'intermediate':
+                summary['red'] = summary['red'] + 1
+            elif result['difficulty'] == 'advanced':
+                summary['black'] = summary['black'] + 1
+    return summary
+
+def get_activity_date(gpx):
+    for track in gpx.tracks:
+        for segment in track.segments:
+            for point in segment.points:
+                if point.time:
+                    return point.time.date()  # returns datetime.date
+    return None
+
+
+def get_activity_duration(gpx):
+    times = []
+
+    for track in gpx.tracks:
+        for segment in track.segments:
+            for point in segment.points:
+                if point.time:
+                    times.append(point.time)
+
+    if not times:
+        return None
+
+    start = min(times)
+    end = max(times)
+    duration = end - start  # timedelta
+
+    return duration
+
+
+def format_duration(td: timedelta):
+    total_seconds = int(td.total_seconds())
+    hours = total_seconds // 3600
+    minutes = (total_seconds % 3600) // 60
+    return f"{hours}h {minutes}m"

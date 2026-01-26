@@ -43,8 +43,9 @@ def upload():
     if not file:
         return "No file uploaded", 400
 
-    results = process_gpx_file(file)
-    return render_template('overview.html', results=results)
+    results, summary = process_gpx_file(file)
+
+    return render_template('overview.html', results=results, summary=summary)
 
 @app.route("/strava_auth")
 def strava_authentication():
@@ -95,12 +96,9 @@ def activity_detail():
     gpx_xml = streams_to_gpx(points, start_time_str)
 
     # 5. Now your GPX parser works!
-    results = process_gpx_file(gpx_xml)
+    results, summary = process_gpx_file(gpx_xml)
 
-    return render_template("overview.html", results=results)
-
-
-
+    return render_template("overview.html", results=results, summary=summary)
 
 
 

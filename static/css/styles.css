@@ -182,6 +182,10 @@ h2 {
     background: #6c757d;
 }
 
+.timeline-item .type.run.difficulty-novice {
+    background: #28a745;
+}
+
 .timeline-item .type.run.difficulty-easy {
     background: #007bff;
 }
@@ -249,4 +253,82 @@ h2 {
     border-radius: 4px;
     text-decoration: none;
     font-size: .85rem;
+}
+
+/* --- SOCIAL SHARE CARD --- */
+.share-card {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto 30px auto;
+    padding: 25px;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    text-align: center;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+}
+
+.share-header h2 {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #222;
+}
+
+.share-header p {
+    margin: 5px 0 20px 0;
+    font-size: 1.1rem;
+    color: #666;
+}
+
+.share-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 columns */
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.stat {
+    padding: 18px;
+    border-radius: 12px;
+    background: #f7f7f7;
+    text-align: center;
+}
+
+.stat .label {
+    display: block;
+    font-size: 0.9rem;
+    color: #555;
+}
+
+.stat .value {
+    display: block;
+    margin-top: 6px;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #222;
+}
+
+/* Color-coded stats */
+.stat.green { background: #28a745; color: #fff; }
+.stat.blue { background: #007bff; color: #fff; }
+.stat.red { background: #d9534f; color: #fff; }
+.stat.black { background: #000; color: #fff; }
+
+
+.stat.black .value {
+    color: #fff;
+    font-weight: 800;
+    font-size: 1.8rem;
+    -webkit-text-stroke: 1px rgba(255,255,255,0.3);
+}
+
+
+
+.share-footer p {
+    margin: 0;
+    font-size: 1rem;
+    color: #444;
+    font-weight: 600;
+    letter-spacing: 1px;
 }
