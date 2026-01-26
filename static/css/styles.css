@@ -255,7 +255,7 @@ h2 {
     font-size: .85rem;
 }
 
-/* --- SOCIAL SHARE CARD --- */
+/* --- SOCIAL SHARE CARD (desktop/tablet) --- */
 .share-card {
     width: 100%;
     max-width: 600px;
@@ -272,16 +272,16 @@ h2 {
     margin-bottom: 25px;
 }
 
-.share-header h2 {
+.share-header h1 {
     margin: 0;
-    font-size: 2.2rem;
+    font-size: 2.4rem;
     font-weight: 800;
     color: #1a1a1a;
 }
 
 .share-header p {
     margin: 8px 0 0 0;
-    font-size: 1.1rem;
+    font-size: 1.2rem;
     color: #555;
 }
 
@@ -301,13 +301,13 @@ h2 {
 }
 
 .stat .label {
-    font-size: 0.9rem;
+    font-size: 1rem;
     color: #444;
 }
 
 .stat .value {
     margin-top: 8px;
-    font-size: 1.9rem;
+    font-size: 2rem;
     font-weight: 800;
     color: #222;
 }
@@ -319,8 +319,49 @@ h2 {
 .stat.black { background: #000; color: #fff; }
 
 .stat.black .value {
-    font-size: 2rem;
+    font-size: 2.2rem;
     font-weight: 900;
-    -webkit-text-stroke: 1px rgba(255,255,255,0.3);
+    -webkit-text-stroke: 1px rgba(255,255,255,0.35);
 }
 
+/* --- MOBILE BOOST MODE (smartphones) --- */
+@media (max-width: 600px) {
+
+    .share-card {
+        max-width: 95vw;          /* bijna fullscreen */
+        padding: 55px 35px;       /* meer ruimte */
+        border-radius: 28px;
+        transform: scale(1.18);   /* kaart wordt groter */
+        transform-origin: top center;
+    }
+
+    .share-header h1 {
+        font-size: 2.8rem;
+    }
+
+    .share-header p {
+        font-size: 1.4rem;
+    }
+
+    .share-stats {
+        gap: 24px;
+    }
+
+    .stat {
+        padding: 30px;
+        border-radius: 22px;
+    }
+
+    .stat .label {
+        font-size: 1.2rem;
+    }
+
+    .stat .value {
+        font-size: 2.6rem;
+    }
+
+    .stat.black .value {
+        font-size: 2.8rem;
+        -webkit-text-stroke: 1px rgba(255,255,255,0.45);
+    }
+}
